@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Dashboard | NeonLedger</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="top-nav">
+      <h1>Neon<span>Ledger</span></h1>
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="invoices.html">Invoices</a></li>
+      </ul>
+    </nav>
+
+    <main class="dashboard">
+      <section class="stats-grid">
+        <div class="stat-card"><h2 id="clientCount">0</h2><p>Clients</p></div>
+        <div class="stat-card"><h2 id="invoiceCount">0</h2><p>Invoices</p></div>
+        <div class="stat-card"><h2 id="totalRevenue">$0</h2><p>Total Revenue</p></div>
+        <div class="stat-card"><h2 id="paidStatus">0 / 0</h2><p>Paid / Unpaid</p></div>
+      </section>
+
+      <section class="quote-card">
+        <blockquote id="quoteText">Loading motivation…</blockquote>
+        <cite id="quoteAuthor"></cite>
+      </section>
+    </main>
+  </div>
+
+  <canvas id="particles"></canvas>
+
+  <script type="module" src="js/main.js"></script>
+  <script>
+    document.querySelectorAll('a[href]').forEach(link=>{
+      link.addEventListener('click',e=>{
+        if(link.origin !== location.origin) return;
+        e.preventDefault();
+        document.body.classList.add('is-exiting');
+        setTimeout(()=>location.href=link.href, 350);
+      });
+    });
+  </script>
+</body>
+</html>

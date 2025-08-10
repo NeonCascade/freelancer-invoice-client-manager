@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Clients | NeonLedger</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="top-nav">
+      <h1>Neon<span>Ledger</span></h1>
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="invoices.html">Invoices</a></li>
+      </ul>
+    </nav>
+
+    <main class="page">
+      <section class="glass form-section">
+        <h2>Add New Client</h2>
+        <form id="clientForm">
+          <input  name="name"     placeholder="Name"     required/>
+          <input  name="email"    placeholder="Email"    type="email" required/>
+          <input  name="company"  placeholder="Company"  required/>
+          <textarea name="notes"  placeholder="Notes (optional)"></textarea>
+          <button class="neon-btn">Save Client</button>
+        </form>
+      </section>
+
+      <section class="glass list-section">
+        <h2>All Clients</h2>
+        <table id="clientTable">
+          <thead>
+            <tr><th>Name</th><th>Email</th><th>Company</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/clients.js"></script>
+  <script>
+    document.querySelectorAll('a[href]').forEach(link=>{
+      link.addEventListener('click',e=>{
+        if(link.origin !== location.origin) return;
+        e.preventDefault();
+        document.body.classList.add('is-exiting');
+        setTimeout(()=>location.href=link.href, 350);
+      });
+    });
+  </script>
+</body>
+</html>

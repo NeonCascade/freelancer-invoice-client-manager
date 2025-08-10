@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Invoices | NeonLedger</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="page-wrapper">
+    <nav class="top-nav">
+      <h1>Neon<span>Ledger</span></h1>
+      <ul>
+        <li><a href="index.html">Dashboard</a></li>
+        <li><a href="clients.html">Clients</a></li>
+        <li><a href="invoices.html">Invoices</a></li>
+      </ul>
+    </nav>
+
+    <main class="page">
+      <section class="glass form-section">
+        <h2>Create Invoice</h2>
+        <form id="invoiceForm">
+          <select name="clientId" required></select>
+          <input name="title"  placeholder="Service title" required/>
+          <textarea name="desc" placeholder="Description" required></textarea>
+          <input name="amount" placeholder="Amount" type="number" min="0" step="0.01" required/>
+          <input name="date"   type="date" required/>
+          <button class="neon-btn">Save Invoice</button>
+        </form>
+      </section>
+
+      <section class="glass list-section">
+        <h2>All Invoices</h2>
+        <table id="invoiceTable">
+          <thead>
+            <tr><th>#</th><th>Client</th><th>Title</th><th>Amount</th><th>Status</th><th></th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/invoices.js"></script>
+  <script>
+    document.querySelectorAll('a[href]').forEach(link=>{
+      link.addEventListener('click',e=>{
+        if(link.origin !== location.origin) return;
+        e.preventDefault();
+        document.body.classList.add('is-exiting');
+        setTimeout(()=>location.href=link.href, 350);
+      });
+    });
+  </script>
+</body>
+</html>
